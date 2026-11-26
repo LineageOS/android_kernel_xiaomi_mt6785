@@ -45,10 +45,6 @@ defined(CONFIG_MTK_TINYSYS_SSPM_SUPPORT)
 
 #endif
 
-#ifdef CONFIG_MTK_AUDIODSP_SUPPORT
-#include <adsp_helper.h>
-#endif
-
 #define SYS_TIMER_DEBUG                    (0)
 #define SYS_TIMER_DEBUGFS_SUPPORT          (0)
 
@@ -297,11 +293,6 @@ sys_timer_timesync_sync_base_internal(unsigned int flag)
 			freeze, tick, ts);
 	}
 
-#ifdef CONFIG_MTK_AUDIODSP_SUPPORT
-	/* sync with adsp */
-	sys_timer_timesync_update_ram(ADSP_OSTIMER_BUFFER,
-		freeze, tick, ts);
-#endif
 	/* sync with sspm */
 	sys_timer_timesync_update_sspm(freeze, tick, ts);
 
