@@ -296,12 +296,11 @@ struct flashlight_device *flashlight_device_register(const char *name,
 	int rc;
 
 	pr_debug("%s: name=%s\n", __func__, name);
-	flashlight_dev = devm_kzalloc(parent, sizeof(*flashlight_dev), GFP_KERNEL);
+	flashlight_dev = kzalloc(sizeof(*flashlight_dev), GFP_KERNEL);
 	if (!flashlight_dev)
 		return ERR_PTR(-ENOMEM);
 
 	mutex_init(&flashlight_dev->ops_lock);
-	device_initialize(&flashlight_dev->dev);
 	flashlight_dev->dev.class = flashlight_class;
 	flashlight_dev->dev.parent = parent;
 	flashlight_dev->dev.release = flashlight_device_release;
